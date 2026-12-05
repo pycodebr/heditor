@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.23.0 — 2026-12-04
+- **New style `narrado`** (faceless narration over real proof): the voice, recorded or cloned from an approved
+  script, walks through real material shown at the moment it is named (screen recordings cropped into browser
+  windows, phone frames for vertical apps, cards captured from the sales page, live charts), with a pinned deadline
+  chip, an item counter that climbs on every spoken item, item labels, one stamp on the key condition, a summary
+  checklist, a deadline clock and a comment CTA (organic) or a "Learn more" pill with falling chevrons (paid). Born
+  from three approved faceless Reels; the style file documents how to turn the organic version into a paid ad by
+  swapping only the CTA sentence and card. Style file, INDEX row, SKILL.md and README rows, long-form style pack
+  (`STYLES["narrado"]`) and the long-form table; fifty named styles.
+
 ## 2.22.0 — 2026-11-19
 - **Optional remote compute on Google Colab** (`scripts/reelkit/colabkit.py`, `references/colab-compute.md`). With
   `HEDITOR_COMPUTE=colab` in `~/.heditor/compute.env` (a user-owned file that setup never overwrites), `heditor render`,

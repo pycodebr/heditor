@@ -330,6 +330,29 @@ STYLES = {
                       "(people from behind) with a slow push-in; key words huge in the serif; line art and a "
                       "hand-drawn ellipse on the key phrases; the speaker as a taped photograph lower third.",
     },
+    "narrado": {
+        "name": "Narrado (faceless narration over real proof)", "family": "organic",
+        "palette": {"bg": "#0b1a26", "bg2": "#10273a", "surface": "#13293b", "text": "#eef3f8", "muted": "#9fb0c0",
+                    "accent": "#edc580", "accent2": "#f9e6bd", "alert": "#ff6b5a", "ok": "#7dd3a8"},
+        "fonts": {"display": "Geist", "caption": "Geist", "body": "Geist", "mono": "JetBrains Mono"},
+        "captions": {"weight": 800, "case": "none", "box": None, "stroke": None, "fg": "#eef3f8",
+                     "active_fg": "#edc580", "active_bg": None, "scale": 1.0},
+        "frame": {"border": "1.5px solid rgba(237,197,128,.45)", "camera_radius": 18, "screen_radius": 18,
+                  "shadow": "0 30px 70px rgba(0,0,0,.55)",
+                  "world": "radial-gradient(ellipse 80% 60% at 50% 35%,#13293b 0%,#0b1a26 70%)"},
+        "overlay": {"grain": 0.06, "letterbox": False, "vignette": 0.35},
+        "transition": {"kind": "slide", "dur": 0.35, "ease": "power3.out"},
+        "chapter_card": "app", "lower_third": "tag",
+        "sfx": {"chapter": "whoosh", "callout": "pop", "lower_third": "pop", "set_piece": "stamp",
+                "transition": "whoosh", "cta_tap": "mouse_click", "cta_done": "bass_impact", "intro": "trailer_hit"},
+        "font_note": "Geist 900 for titles and seals, 800 for captions; JetBrains Mono caps with letter-spacing for the "
+                     "pinned chip, the counter and deadline lines; take the palette from the page being shown",
+        "music": {"ids": [677, 680, 369], "mood": "steady, slightly epic bed; one lift at the summary, fade in the CTA hold"},
+        "long_notes": "Voice-over over real material shown when named: screen recordings in browser windows, phone "
+                      "frames for vertical apps, cards captured from the page, live charts; a chapter counter that "
+                      "climbs per item, an item label as the lower third, one stamp per chapter on its key condition "
+                      "and a summary checklist before the CTA. Crop private details out of every recording.",
+    },
     "documentario-narrado": {
         "name": "Documentário narrado (atlas)", "family": "organic",
         "palette": {"bg": "#041117", "bg2": "#0c3039", "surface": "#08303b", "text": "#f3ead7", "muted": "#cfc4ad",
