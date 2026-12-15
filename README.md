@@ -257,6 +257,7 @@ heditor stock get cortes/c01 '#1'               # baixa para composition/assets/
 heditor produce cortes/c01 music:955 30         # composição + mixagem
 heditor lint cortes/c01 && heditor preview cortes/c01 0.1,2,5,9,14,20 && heditor test cortes/c01
 heditor render cortes/c01 && heditor finalize cortes/c01 c01-1080x1920.mp4 && heditor asr-check cortes/c01
+heditor clean cortes/c01                        # depois da aprovação: apaga render mudo, recortes, stems e quadros
 ```
 
 Computação no Google Colab (opcional):

@@ -4,7 +4,7 @@ description: 'Use when the user wants to edit a talking-head, class, live or pod
 license: MIT
 metadata:
   author: PycodeBR (Felipe Azambuja)
-  version: 2.23.0
+  version: 2.24.0
   homepage: https://github.com/pycodebr/heditor
 ---
 
@@ -194,7 +194,7 @@ Follow `references/workflow.md` step by step. Summary:
 6. **Produce.** Pick the mix profile (`voice` or `presence`), profile the track with `heditor music <music:ID|file>` and place its turns on the speech turns; `heditor produce <work> music:<id> <drop_s>` → composition + mix; read the `balance` it prints (targets, `music_gaps`).
 7. **QA before render.** `heditor lint <work>` (0 errors) → `heditor preview <work> <18–24 times>` → inspect the contact sheet with vision and fix every defect → `heditor test <work>`. Gates in `references/quality-gates.md`.
 8. **Render and finalize.** `heditor render <work>` → `heditor finalize <work> <name>.mp4` → review `qa/final-contact-sheet.jpg` and `qa/final-verification.json` → `heditor asr-check <work>`.
-9. **Deliver** the MP4 path with a short summary (format, music, what was verified, what nobody has checked: nobody has *listened* to it — say so). Never publish to social networks unless the user explicitly asks.
+9. **Deliver** the MP4 path with a short summary (format, music, what was verified, what nobody has checked: nobody has *listened* to it — say so). Never publish to social networks unless the user explicitly asks. After approval, `heditor clean <work>` removes the silent render, camera crops, mix stems, clips, caches and frames (all rebuildable; source, `gen/` and finals stay; `--keep-render` for later hook splices). See `references/workflow.md` § 11.
 10. **Learn.** If you created a new style that the user liked, add it as a named style (`references/adding-styles.md`).
 
 ## 3. Non-negotiables

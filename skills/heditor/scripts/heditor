@@ -72,6 +72,8 @@ case "$cmd" in
            (cd "$1/composition" && $HF render --fps 30 --quality high --crf 17 --workers "${2:-2}" --strict --no-best-effort --output ../render/render.mp4) ;;
   finalize) # heditor finalize <work_dir> <final_name.mp4> [auto|t1,t2,...]
            need_work "${1:-}"; "$PY" "$KIT/finalize.py" "$1" "$2" "${3:-auto}" ;;
+  clean)   # heditor clean <work> [--dry-run] [--force] [--keep-render] -> free regenerable media after delivery
+           need_work "${1:-}"; "$PY" "$KIT/cleankit.py" "$@" ;;
   asr-check) need_work "${1:-}"; "$PY" "$KIT/asr_check.py" "$1" ;;
   colab)   # heditor colab status|render|transcribe|stop-all ... -> optional remote compute (references/colab-compute.md)
            exec "$PY" "$KIT/colabkit.py" "$@" ;;
@@ -132,6 +134,7 @@ heditor - creative video editing for AI agents (vertical Reels and long-form vid
   heditor test <work>                                    integrity tests (captions, CTA, balance, numbers)
   heditor render <work> [workers]                        render MP4 with HyperFrames
   heditor finalize <work> <name.mp4>                     mux master audio + verification + 40-frame sheet
+  heditor clean <work> [--dry-run] [--keep-render]       after delivery: remove silent renders, camera crops, stems, frames
   heditor asr-check <work>                               ASR of final mix vs clean voice (masking check, MASKED spans; exit 1 on fail)
   heditor colab status|stop-all                          optional remote compute on Google Colab (HEDITOR_COMPUTE=colab in
                                                          ~/.heditor/compute.env): render, transcribe, long transcribe and

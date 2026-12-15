@@ -100,3 +100,21 @@ New openings for a video that is already running (hook tests): keep the body ide
 ## 10. Deliver
 
 Give the user the MP4 path (or upload where they asked), duration, format/style, music, and what was verified. Say plainly that metrics and transcripts do not replace listening. Keep previous versions; new versions get `-v2`, `-v3`.
+
+## 11. Clean up after delivery
+
+A delivered cut keeps several copies of the same material: the silent `render/render.mp4` next to the final, the
+camera crops and mattes made by prepare, every stem of the mix, the cut clips, depth caches and the QA frames.
+Together they weigh three to ten times the final file. Once the user approved the cut (or the delivery is done and
+no revision is pending), run:
+
+```bash
+heditor clean <work> --dry-run   # what would go and how much
+heditor clean <work>             # removes it; writes qa/clean.json with the list
+```
+
+It refuses to run before `heditor finalize` (no verified final), never touches the source, `gen/` (paid generated
+media), the finalized MP4s, scripts, plans, words, contact sheets, images, stock clips or media placed by hand in
+`composition/assets`. Everything it removes is rebuilt by `heditor prepare` + `heditor produce` + `heditor render`.
+Pass `--keep-render` when new openings may be spliced onto this cut later (`heditor splice` reads
+`render/render.mp4`). On a shared server, schedule it for work dirs idle for a week.

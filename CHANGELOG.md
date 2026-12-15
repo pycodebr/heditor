@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.24.0 — 2026-12-15
+- **New command `heditor clean <work>`** (`--dry-run`, `--force`, `--keep-render`): after delivery it removes what a
+  cut leaves behind and can rebuild from the source: the silent `render/render.mp4` (and `render/video.mp4`,
+  `render/segments/` in long form), camera crops, mattes and alpha made by prepare, the mix stems
+  (`master`, `premaster`, `music-bed`, `sound-design`, `voice-*`), cut clips, `.npy`/`.npz` caches and QA frames.
+  Source, `gen/`, finalized MP4s (including a final written outside the work dir, read from
+  `qa/final-verification.json`), scripts, plans, words, sheets, images, stock clips and hand-placed media stay. It
+  refuses to run before `heditor finalize` unless `--force` and writes the removed list to `qa/clean.json`. Measured
+  on two delivered narrated Reels: 225 to 230 MB freed per cut, about three times the final file. Workflow § 11,
+  SKILL.md step 9, unit tests (`test_clean.py`) in CI.
+
 ## 2.23.0 — 2026-12-04
 - **New style `narrado`** (faceless narration over real proof): the voice, recorded or cloned from an approved
   script, walks through real material shown at the moment it is named (screen recordings cropped into browser
