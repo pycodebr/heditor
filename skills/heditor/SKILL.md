@@ -4,7 +4,7 @@ description: 'Use when the user wants to edit a talking-head, class, live or pod
 license: MIT
 metadata:
   author: PycodeBR (Felipe Azambuja)
-  version: 2.24.0
+  version: 2.24.1
   homepage: https://github.com/pycodebr/heditor
 ---
 

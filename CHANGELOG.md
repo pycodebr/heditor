@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.24.1 — 2026-12-19
+- **Colab render fix:** the Colab image (Ubuntu 24.04) stopped shipping `libxdamage1`, so `chrome-headless-shell`
+  could not launch and every `heditor render` on Colab failed in 3 s with "Chrome cannot launch (missing system
+  libraries)". The setup now installs the full list of shared libraries hyperframes asks for (`t64` names) and, if
+  one package name is unknown to the image index, retries package by package instead of aborting the whole install.
+  Confirmed on an L4 runtime: `SETUP chrome_missing_libs=0`.
+
 ## 2.24.0 — 2026-12-15
 - **New command `heditor clean <work>`** (`--dry-run`, `--force`, `--keep-render`): after delivery it removes what a
   cut leaves behind and can rebuild from the source: the silent `render/render.mp4` (and `render/video.mp4`,

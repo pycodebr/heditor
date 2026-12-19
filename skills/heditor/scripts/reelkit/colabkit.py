@@ -41,7 +41,11 @@ from pathlib import Path
 
 UNAVAILABLE = 75
 HF_DEFAULT = "npx --yes hyperframes@0.9.13"
-CHROME_LIBS = "libatk1.0-0t64 libatk-bridge2.0-0t64 libxcomposite1 libatspi2.0-0t64"
+# Shared libraries chrome-headless-shell needs on the Colab image (Ubuntu 24.04, t64 names). The image changes:
+# in Dec 2026 it stopped shipping libxdamage1, so the list covers everything hyperframes asks for.
+CHROME_LIBS = ("libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 "
+               "libatspi2.0-0t64 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libpango-1.0-0 "
+               "libcairo2 libasound2t64")
 REMOTE = "/content/hjob"
 
 
@@ -365,8 +369,11 @@ if [ ! -f /content/.hf-ready ]; then
   CH="$($HF browser path 2>/dev/null | tail -1)"
   if [ -n "$CH" ] && ldd "$CH" 2>/dev/null | grep -q "not found"; then
     # IPv6 hangs apt on Colab; the image's package index is enough (no apt-get update)
-    DEBIAN_FRONTEND=noninteractive timeout 300 apt-get -o Acquire::ForceIPv4=true -o Acquire::http::Timeout=20 \
-      install -y --no-install-recommends __LIBS__ > /dev/null 2>&1
+    APT="apt-get -o Acquire::ForceIPv4=true -o Acquire::http::Timeout=20 install -y --no-install-recommends"
+    if ! DEBIAN_FRONTEND=noninteractive timeout 300 $APT __LIBS__ > /dev/null 2>&1; then
+      # one unknown name aborts the whole install: retry package by package
+      for p in __LIBS__; do DEBIAN_FRONTEND=noninteractive timeout 120 $APT "$p" > /dev/null 2>&1; done
+    fi
   fi
   echo "SETUP chrome_missing_libs=$(ldd "$CH" 2>/dev/null | grep -c 'not found') seconds=$(( $(date +%s) - t ))"
   touch /content/.hf-ready
