@@ -80,8 +80,8 @@ Read `balance` against the profile (`rk.mix_targets`): `voice` music ≤ -21.5 d
 heditor lint <work>                                     # 0 errors (warnings about caption structure are normal)
 heditor preview <work> 0.05,0.8,2.5,4,6,8,...          # 18–24 times across the cut, incl. every scene change and the CTA
 heditor test <work>
-python $HEDITOR_KIT/camera_sync_check.py <work>   # every camera variant aligned with camera-src (offset 0, same frame count)
-python $HEDITOR_KIT/camera_sync_check.py <work> --source   # camera-src and voice vs the original recording through edl.json
+"$HEDITOR_PY" "$HEDITOR_KIT/camera_sync_check.py" <work>   # every camera variant aligned with camera-src (offset 0, same frame count)
+"$HEDITOR_PY" "$HEDITOR_KIT/camera_sync_check.py" <work> --source   # camera-src and voice vs the original recording through edl.json
 ```
 Inspect `qa/sheet.jpg` with vision: overlaps, clipped text, text above y=270, face covered, captions colliding with graphics, low-contrast active word, placeholder-looking elements, generic or meaningless decoration. Fix and preview again (name sheets sheet-b, sheet-c…). In batches, also compare sheets across videos.
 
@@ -92,7 +92,7 @@ heditor render <work> 2          # workers; a 60 s cut takes ~5–15 min dependi
 heditor finalize <work> <slug>-1080x1920.mp4
 heditor asr-check <work>       # required in the presence profile; MASKED spans -> local dips in the bed
 ```
-`finalize` muxes `master.wav`, guards true peak after AAC (first an oversampled peak limiter that keeps −14 LUFS; a lower loudnorm TP only as a fallback), measures loudness, freezes, top margin and the hook metrics of the first 15 s (`first_15s`: voice share and words; paid ads that hold attention keep ≥ 90 % voice and ≥ 38 words there), and builds `qa/final-contact-sheet.jpg` (40 frames). Review the sheet with vision. Read `quality-gates.md` for how to interpret freezes and margin flags. `asr-check` folds notation before comparing ("pra"/"para", "7h30"/"sete e meia", "5"/"cinco"), lists those differences apart as `NOTATION`, and only `MASKED` spans can need a dip; confirm each one with a short large-v3 window on both files before touching the mix.
+`finalize` muxes `master.wav`, guards true peak after AAC (first an oversampled peak limiter that keeps −14 LUFS; a lower loudnorm TP only as a fallback), measures loudness, freezes, top margin and the hook metrics of the first 15 s (`first_15s`: voice share and words; paid ads that hold attention keep ≥ 90 % voice and ≥ 38 words there), and builds `qa/final-contact-sheet.jpg` (40 frames). Review the sheet with vision. Read `quality-gates.md` for how to interpret freezes and margin flags. On multi-minute renders, give brief progress updates as capture advances (percentage/frame count and remaining phases) rather than going silent until the MP4 exists, and do not run heavy CPU jobs (`asr-check`, large-v3 transcription) concurrently with capture: they compete for CPU and stretch render time substantially. `asr-check` folds notation before comparing ("pra"/"para", "7h30"/"sete e meia", "5"/"cinco"), lists those differences apart as `NOTATION`, and only `MASKED` spans can need a dip; confirm each one with a short large-v3 window on both files before touching the mix.
 
 New openings for a video that is already running (hook tests): keep the body identical and follow `hook-variants.md`
 (`heditor splice find-cut` to find the frame, `heditor splice` to join the rendered opening to the delivered file).
