@@ -26,7 +26,7 @@ A cut is delivered only when all required gates pass (or a flagged item was insp
 - **Top margin** by pixels also fires on full-width decorative transitions (stripe wipes, flashes). Check the flagged frames; real text/graphics above 270 px must be fixed.
 - **CTA test on paid ads**: `test_duration_and_cta` expects the brand handle and a Follow/Following card. An ad with a "Learn more" CTA fails it by design; record the expected failure and keep every other test green.
 - **True peak** after AAC: finalize first limits only the peaks (4× oversampled limiter with latency compensation, loudness kept at −14 LUFS) and falls back to a dynamic loudnorm with a lower TP, which ends ~0.8–1 dB quieter; `tp_guard.method` says which one ran.
-- **asr-check notation**: `HEDITOR_ASR_CHECK_STRICT=1` gates on the raw (unfolded) similarity, the pre-2.9 behaviour.
+- **asr-check notation**: `HEDITOR_ASR_CHECK_STRICT=1` gates on the raw (unfolded) similarity, the pre-2.9 behaviour. Before dipping the bed over `MASKED` spans, compare the `voice-master.wav` text with `master.wav`: a low clean-voice similarity (or divergences on names/colloquialisms present in both transcripts) means the ASR model is unstable on that speech, not that music masked it — do not destabilize an approved mix to chase ASR-only disagreements, and record the check as failing for transcription noise.
 
 ## Final checklist for the delivery message
 Format/style and why; duration; music (title, artist, licence); what was verified (gates above); flagged items and decisions; what was not verified (nobody listened; colour on other screens); file path/link. Never publish without explicit permission.
@@ -43,7 +43,7 @@ duplicated frame at a boundary, `qa/seams.jpg`) and contact sheets `qa/long-shee
 
 ## Camera sync
 
-`python $HEDITOR_KIT/camera_sync_check.py <work>` must print OK for every `camera-*.mp4` used by the composition before rendering, especially after any change to the cut. Captions and ASR do not detect a picture that drifted from the voice. `--source` (and `heditor long sync <work>`) goes further: it compares the assembled camera, screen and voice with the original recording at the source times the EDL maps to (picture offset ≤ 1 frame, voice lag ≤ 10 ms), so picture and voice are proven in sync with each other.
+After sourcing `~/.heditor/env.sh`, run `"$HEDITOR_PY" "$HEDITOR_KIT/camera_sync_check.py" <work>` (not bare `python`, which may point at an interpreter without `numpy`). It must print OK for every `camera-*.mp4` used by the composition before rendering, especially after any change to the cut. Captions and ASR do not detect a picture that drifted from the voice. `--source` (and `heditor long sync <work>`) goes further: it compares the assembled camera, screen and voice with the original recording at the source times the EDL maps to (picture offset ≤ 1 frame, voice lag ≤ 10 ms), so picture and voice are proven in sync with each other. When `--source` reports the same non-zero `lag_ms` at every sample, the extracted voice file has a fixed codec/demux delay: shift `composition/assets/voice-raw.wav` by that amount with `ffmpeg -af adelay=<ms>:all=1`, add the same seconds to every `start`/`end` in `words-reviewed.json` and to `edl.json`'s `voice_duration`, regenerate with `heditor produce`, and re-run `--source` before rendering. Do not compensate by shifting EDL chunk times — that moves the picture out of sync.
 
 ## Leftover elements
 
