@@ -1,0 +1,67 @@
+{
+ "paper": "gen/papel.png",
+ "stack": {
+  "cx": 540,
+  "cy": 900,
+  "width": 780,
+  "parts": [
+   {
+    "id": "crosta",
+    "src": "gen/crosta.png",
+    "label": "CROSTA",
+    "lift_at": ["crosta", 0],
+    "lift_to": [190, -230],
+    "lift_rot": -9,
+    "hold": true
+   },
+   {
+    "id": "manto",
+    "src": "gen/manto.png",
+    "label": "MANTO",
+    "lift_at": ["manto", 0],
+    "lift_to": [-210, 150],
+    "lift_rot": 8,
+    "hold": true
+   },
+   {
+    "id": "nucleo",
+    "src": "gen/nucleo.png",
+    "label": "NÚCLEO",
+    "lift_at": ["núcleo", 0],
+    "lift_to": [0, 0],
+    "lift_rot": 0
+   }
+  ],
+  "stamp": {
+   "at": ["centro", 0],
+   "text": "O CENTRO",
+   "x": 540,
+   "y": 1280,
+   "rot": -4
+  },
+  "return_span": 3.0
+ },
+ "big": [
+  ["crosta", 0],
+  ["núcleo", 0]
+ ],
+ "keep": [
+  [
+   ["o", 0],
+   ["núcleo", 0]
+  ]
+ ],
+ "cta": {
+  "label": "A Terra",
+  "sub": "por dentro",
+  "hold": 5.0
+ },
+ "music": {
+  "main": "music:955",
+  "drop": 0.0,
+  "gain_db": -1
+ },
+ "allowed_numbers": [],
+ "max_duration": 75,
+ "_note": "Prototype example (spoken subject: layers of the Earth). Every part image must share one size/crop — rebuild the layer set from one source per story."
+}

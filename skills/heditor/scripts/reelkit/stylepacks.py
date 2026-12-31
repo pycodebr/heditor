@@ -330,6 +330,29 @@ STYLES = {
                       "(people from behind) with a slow push-in; key words huge in the serif; line art and a "
                       "hand-drawn ellipse on the key phrases; the speaker as a taped photograph lower third.",
     },
+    "colagem-registrada": {
+        "name": "Colagem Registrada (registered paper layers)", "family": "organic",
+        "palette": {"bg": "#e9e4d8", "bg2": "#ddd5c2", "surface": "#f4efe2", "text": "#171512", "muted": "#6b6355",
+                    "accent": "#b8432f", "accent2": "#d98c4a", "alert": "#8c2f2a", "ok": "#5c7a52"},
+        "fonts": {"display": "Playfair Display", "caption": "Playfair Display", "body": "Inter",
+                  "serif": "Playfair Display"},
+        "captions": {"weight": 400, "case": "none", "box": None, "stroke": None, "fg": "#171512",
+                     "active_fg": "#171512", "active_bg": "#f4efe2", "scale": 1.0},
+        "frame": {"border": "2px solid #171512", "camera_radius": 0, "screen_radius": 2,
+                  "shadow": "0 18px 34px rgba(23,21,18,.28)",
+                  "world": "radial-gradient(ellipse 85% 75% at 50% 45%,#efe9dc 0%,#e9e4d8 70%,#d8d0bf 100%)"},
+        "overlay": {"grain": 0.14, "letterbox": False, "vignette": 0.25},
+        "transition": {"kind": "fade", "dur": 0.5, "ease": "power2.out"},
+        "chapter_card": "editorial", "lower_third": "plate",
+        "sfx": {"chapter": "page_turn", "callout": "pop", "lower_third": "page_turn", "set_piece": "stamp",
+                "transition": "swipe", "cta_tap": "mouse_click", "cta_done": "success_chime", "intro": "page_turn"},
+        "font_note": "Instrument Serif Italic (installed by setup.sh 2.17.0+) for captions and key words; "
+                     "Geist 700 small caps for part labels",
+        "music": {"ids": [955, 167, 31], "mood": "soft explanatory bed; one duck before the key stamp"},
+        "long_notes": "One registered stack per chapter: the chapter card is the closed object, parts lift on "
+                      "their nouns in a slow exploded view, a paper stamp marks the key part, and the stack "
+                      "reassembles in reverse order before the next chapter or the CTA.",
+    },
     "narrado": {
         "name": "Narrado (faceless narration over real proof)", "family": "organic",
         "palette": {"bg": "#0b1a26", "bg2": "#10273a", "surface": "#13293b", "text": "#eef3f8", "muted": "#9fb0c0",

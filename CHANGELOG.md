@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.25.0 — 2026-12-31
+- **New style `colagem-registrada`** (registered paper layers): one object stays centred for the whole video;
+  its registered paper layers lift, peel or open a torn window on the spoken word that names them, an exploded
+  hold lists the parts with labels pinned to each layer, one paper stamp marks the key part, and everything
+  reassembles in reverse order before the tape-card CTA. Faceless paper world, serif captions on paper,
+  registration asserted at build time (all layers share one size/crop). Style file, runnable reference build
+  (`templates/styles/colagem-registrada/`, driven by `beats.json`), INDEX/SKILL.md/README rows, long-form style
+  pack (`STYLES["colagem-registrada"]`) and the long-form table; fifty-one named styles. Prototype rendered
+  end-to-end (produce/lint/test/finalize/asr-check) on a synthetic TTS source; the seeked-render z-index rule
+  it surfaced is documented in the style file.
+
 ## 2.24.1 — 2026-12-19
 - **Colab render fix:** the Colab image (Ubuntu 24.04) stopped shipping `libxdamage1`, so `chrome-headless-shell`
   could not launch and every `heditor render` on Colab failed in 3 s with "Chrome cannot launch (missing system
