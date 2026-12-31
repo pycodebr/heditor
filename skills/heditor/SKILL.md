@@ -4,7 +4,7 @@ description: 'Use when the user wants to edit a talking-head, class, live or pod
 license: MIT
 metadata:
   author: PycodeBR (Felipe Azambuja)
-  version: 2.24.1
+  version: 2.25.0
   homepage: https://github.com/pycodebr/heditor
 ---
 
@@ -60,6 +60,7 @@ Named styles (`heditor styles`): see `references/styles/INDEX.md` for when each 
 | `documentario` | Mini-documentary: letterbox, film grain, serif chapter cards, documentary subtitles, rolling credits |
 | `documentario-narrado` | Large-scale narrated documentary (alias atlas): the speaker narrates history on a living night globe (lights and routes on the words), generated period paintings in 2.5D parallax, dated cards with hard silence → impact → reveal, narrator as film-treated plate / gold medallion / voice-over, "next chapter" loop |
 | `vox` | Explainer documentary in monochrome (Vox-like): the voice narrates over black-and-white reconstructed archive stills (people from behind, grain, push-in) and paper collages (objects multiplied on paper, torn card), blur dissolves, italic serif captions revealed word by word on the subject's coat with the key word huge, white line art and a hand-drawn ellipse drawn on their words, the speaker once as a taped photograph, museum-label CTA under a gilded frame. Reference build: `heditor new <work> <video> --style vox` + `beats.json` |
+| `colagem-registrada` | Registered paper layers (explains by inside): one object stays centred the whole video; its registered layers lift, peel or open a window on their spoken nouns, an exploded hold lists the parts, one paper stamp marks the key part, and everything reassembles in reverse order before the CTA; faceless paper world, serif captions on paper. Reference build: `heditor new <work> <video> --style colagem-registrada` + `beats.json` |
 | `narrado` | Faceless narration over real proof: the voice (own recording or cloned from an approved script) walks through real screens shown when named (screen recordings in browser windows, phone frames, cards captured from the page, live charts), a pinned deadline chip, an item counter that climbs on every noun, item labels, a stamp on the key condition, a summary checklist, a deadline clock; organic comment CTA or paid "Learn more" CTA (swap only the CTA sentence and card) |
 | `teletransporte` | The clone travels the story: on every sentence the speaker is in another place (his likeness generated with `heditor gen persona`, lip-synced to his own voice with `heditor gen talk --audio`), teleport cuts (flash, cyan scan wipe, RGB split), place cards and a journey map, back home for the CTA. Reference build: `heditor new <work> <video> --style teletransporte` + `beats.json` |
 | `reconstituicao` | Illustrative reconstruction of a real event with public data: generated shots under a reconstruction label, live data cards that land on the spoken numbers, a dark map with the route, quote cards with the original language, gauges, numbered causes, an investigation checklist and a "made with AI" reveal before a keyword CTA |
